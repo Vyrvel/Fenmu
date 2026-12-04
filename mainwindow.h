@@ -9,15 +9,14 @@ class MainWindow;
 }
 QT_END_NAMESPACE
 
-class MainWindow : public QMainWindow
-{
-    Q_OBJECT
+class MainWindow : public QMainWindow {
+	Q_OBJECT
 
-public:
-    explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
+  public:
+	explicit MainWindow(QWidget *parent = nullptr);
+	~MainWindow() override;
 
-private:
-    Ui::MainWindow *ui;
+  private:
+	Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

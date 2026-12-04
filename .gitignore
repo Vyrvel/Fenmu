@@ -35,6 +35,7 @@ Thumbs.db
 /.qmake.cache
 /.qmake.stash
 **/.qmlls.ini
+.kateproject.build
 
 # qtcreator generated files
 *.pro.user*
