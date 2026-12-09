@@ -40,6 +40,22 @@ int PackageManager::UpdateSyncedDatabases() {
 	const QStringList repoList = output.split('\n', Qt::SkipEmptyParts);
 
 	for (const QString& repo : std::as_const(repoList)) {
+		QProcess usageProccess;
+		usageProccess.setProgram(QStringLiteral("pacman-conf"));
+		usageProccess.setArguments({QStringLiteral("--repo"), repo, QStringLiteral("Usage")});
+		usageProccess.start();
+
+		if (!usageProccess.waitForFinished() ||
+			usageProccess.exitStatus() != QProcess::NormalExit ||
+			usageProccess.exitCode() != 0) {
+			std::cerr << "Failed to get usage for repo '" << repo.toStdString() << "'\n";
+			continue;
+		}
+
+		const QString usageOutput = QString::fromUtf8(usageProccess.readAllStandardOutput());
+
+		alpm_db_usage_t dbUsage;
+
 		alpm_db_t* db = alpm_register_syncdb(handle, repo.toUtf8().constData(), ALPM_DB_USAGE_ALL);
 		if (!db) {
 			std::cerr << "Failed to register sync db '" << repo.toStdString() << "': "

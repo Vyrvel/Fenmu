@@ -5,6 +5,10 @@ class PackageManager {
 	public:
 		PackageManager();
 		static int UpdateSyncedDatabases();
+		static int FetchAllPackageMetadata();
+		static int FetchPackageMetadata();
+	private:
+
 };
 
-#endif // PACKAGEMANAGER_H
+#endif
