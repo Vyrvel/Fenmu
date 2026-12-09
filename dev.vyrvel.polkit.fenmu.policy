@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN"
-"http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-	<action id="dev.vyrvel.polkit.fenmu.systemauth">
-		<icon_name>folder</icon_name>
-    <description>Test</description>
-    <message>I am action 2</message>
-    <message xml:lang="en_US">Test</message>
+  <vendor>Silvia Stutzman</vendor>
+  <vendor_url>https://mastercoder.dev</vendor_url>
+  <icon_name>gparted</icon_name>
+  <action id="dev.vyrvel.fenmu">
+    <description>Run Fenmu as root</description>
+    <message>Authentication is required to run the Fenmu Updater as root</message>
     <defaults>
-      <allow_inactive>yes</allow_inactive>
-      <allow_active>yes</allow_active>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
     </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/gparted</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
   </action>
 </policyconfig>

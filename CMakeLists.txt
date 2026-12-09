@@ -12,13 +12,13 @@ pkg_check_modules(LIBALPM REQUIRED IMPORTED_TARGET libalpm)
 qt_standard_project_setup()
 
 qt_add_executable(Fenmu
-    WIN32 MACOSX_BUNDLE
     main.cpp
     mainwindow.cpp
     mainwindow.hpp
     mainwindow.ui
     packagemanager.hpp
     packagemanager.cpp
+    errorPopup.ui
 )
 
 qt_add_translations(
@@ -45,11 +45,8 @@ qt_generate_deploy_app_script(
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
-<<<<<<< HEAD
+
 install(SCRIPT ${deploy_script})
 install(FILES dev.vyrvel.polkit.fenmu.policy
     DESTINATION /usr/share/polkit-1/actions/
 )
-=======
-install(SCRIPT ${deploy_script})
->>>>>>> 1b0e11b7f36d0ddd0af2cd2e819ead90055db15e
