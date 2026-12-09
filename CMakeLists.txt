@@ -1,10 +1,14 @@
 cmake_minimum_required(VERSION 3.19)
 project(Fenmu LANGUAGES CXX)
 
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install prefix" FORCE)
+endif()
+
 include(GNUInstallDirs)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools)
-find_package(PolkitQt6-1 REQUIRED COMPONENTS Agent)
+find_package(PolkitQt6-1 REQUIRED COMPONENTS Core)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(LIBALPM REQUIRED IMPORTED_TARGET libalpm)
@@ -21,16 +25,17 @@ qt_add_executable(Fenmu
     errorPopup.ui
 )
 
-qt_add_translations(
-    TARGETS Fenmu
+set_target_properties(Fenmu PROPERTIES OUTPUT_NAME "fenmu")
+
+qt_add_translations(Fenmu
     TS_FILES Fenmu_en_US.ts
 )
 
 target_link_libraries(Fenmu
     PRIVATE
-        PolkitQt6-1::Agent
-        Qt::Core
-        Qt::Widgets
+        PolkitQt6-1::Core
+        Qt6::Core
+        Qt6::Widgets
         PkgConfig::LIBALPM
 )
 
@@ -40,14 +45,6 @@ install(TARGETS Fenmu
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
-qt_generate_deploy_app_script(
-    TARGET Fenmu DESTINATION ${CMAKE_INSTALL_BINDIR}
-    OUTPUT_SCRIPT deploy_script
-    NO_UNSUPPORTED_PLATFORM_ERROR
-)
-
-install(SCRIPT ${deploy_script})
-install(TARGETS Fenmu)
 install(FILES dev.vyrvel.polkit.fenmu.policy
-    DESTINATION ${CMAKE_INSTALL_DATADIR}polkit-1/actions/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions/
 )

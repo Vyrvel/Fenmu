@@ -1,26 +1,26 @@
 #include "mainwindow.hpp"
 
 #include <QApplication>
+#include <QDebug>
 #include <QLocale>
 #include <QTranslator>
 #include <polkit-qt6-1/PolkitQt1/Authority>
 
 int main(int argc, char *argv[]) {
-	PolkitQt1::Authority::Result result;
-
-	result = PolkitQt1::Authority::instance()->checkAuthorizationSync("2", PolkitQt1::UnixProcessSubject(getpid()), PolkitQt1::Authority::AllowUserInteraction);
-
-	if (result == PolkitQt1::Authority::Yes) {
-		qDebug() << "Now, we can do anything!";
-
-		qDebug() << "Done, good job!";
-		exit(0);
-	} else {
-		qWarning() << "So sad, permission denied!";
-		exit(-1);
-	}
-
 	QApplication a(argc, argv);
+
+	auto result = PolkitQt1::Authority::instance()->checkAuthorizationSync(
+		"dev.vyrvel.fenmu",
+		PolkitQt1::UnixProcessSubject(QCoreApplication::applicationPid()),
+		PolkitQt1::Authority::AllowUserInteraction
+		);
+
+	if (result != PolkitQt1::Authority::Yes) {
+		qWarning() << "Permission denied:"
+				   << PolkitQt1::Authority::instance()->lastError()
+				   << PolkitQt1::Authority::instance()->errorDetails();
+		return 1;
+	}
 
 	QTranslator translator;
 	const QStringList uiLanguages = QLocale::system().uiLanguages();
@@ -31,7 +31,8 @@ int main(int argc, char *argv[]) {
 			break;
 		}
 	}
+
 	MainWindow w;
 	w.show();
-	return QApplication::exec();
+	return a.exec();
 }
