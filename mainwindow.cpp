@@ -3,9 +3,6 @@
 #include "packagemanager.hpp"
 #include <iostream>
 
-<<<<<<< HEAD
-MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow) { ui->setupUi(this); }
-=======
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -15,6 +12,5 @@ MainWindow::MainWindow(QWidget *parent)
 		std::cout << "Synced database" << std::endl;
 	}
 }
->>>>>>> 1b0e11b7f36d0ddd0af2cd2e819ead90055db15e
 
 MainWindow::~MainWindow() { delete ui; }

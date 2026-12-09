@@ -4,8 +4,5 @@ IndentWidth: 4
 TabWidth: 4
 BreakStringLiterals: false
 ColumnLimit: 512
-<<<<<<< HEAD
-=======
 NamespaceIndentation: All
 IndentAccessModifiers: true
->>>>>>> 1b0e11b7f36d0ddd0af2cd2e819ead90055db15e

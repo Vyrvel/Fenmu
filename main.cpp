@@ -8,7 +8,6 @@
 int main(int argc, char *argv[]) {
 	PolkitQt1::Authority::Result result;
 
-<<<<<<< HEAD
 	result = PolkitQt1::Authority::instance()->checkAuthorizationSync("2", PolkitQt1::UnixProcessSubject(getpid()), PolkitQt1::Authority::AllowUserInteraction);
 
 	if (result == PolkitQt1::Authority::Yes) {
@@ -35,18 +34,4 @@ int main(int argc, char *argv[]) {
 	MainWindow w;
 	w.show();
 	return QApplication::exec();
-=======
-    QTranslator translator;
-    const QStringList uiLanguages = QLocale::system().uiLanguages();
-    for (const QString &locale : uiLanguages) {
-        const QString baseName = "Fenmu_" + QLocale(locale).name();
-        if (translator.load(":/i18n/" + baseName)) {
-            a.installTranslator(&translator);
-            break;
-        }
-    }
-    MainWindow w;
-	w.show();
-    return QApplication::exec();
->>>>>>> 1b0e11b7f36d0ddd0af2cd2e819ead90055db15e
 }
