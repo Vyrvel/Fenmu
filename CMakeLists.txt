@@ -41,12 +41,13 @@ install(TARGETS Fenmu
 )
 
 qt_generate_deploy_app_script(
-    TARGET Fenmu
+    TARGET Fenmu DESTINATION ${CMAKE_INSTALL_BINDIR}
     OUTPUT_SCRIPT deploy_script
     NO_UNSUPPORTED_PLATFORM_ERROR
 )
 
 install(SCRIPT ${deploy_script})
+install(TARGETS Fenmu)
 install(FILES dev.vyrvel.polkit.fenmu.policy
-    DESTINATION /usr/share/polkit-1/actions/
+    DESTINATION ${CMAKE_INSTALL_DATADIR}polkit-1/actions/
 )
