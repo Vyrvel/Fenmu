@@ -1,9 +1,17 @@
 # Fenmu
-## Version 0.1.0-rc.1
+## Version 0.1.0
 > A user friendly Arch Linux package manager.
 
+## Build
+To build Fenmu and install it correctly you must run these commands.
+```bash
+cmake -B build
+cmake --build
+sudo cmake --install build # "pkexec cmake --install %w" can also be used in place of sudo
+```
+
 ## A.I. Use Disclosure
-A.I. was used minimally to assist in the debugging proccess to fix errors including memory address errors, deprecation errors/warnings, type expectaion errors. A.I. did not create any code for the project.
+A.I. was used minimally to assist in the debugging proccess to fix errors including memory address errors, deprecation errors/warnings, type expectaion errors. A.I. did not create any code for the project. A.I. also assisted in the creation of the build proccess and correct instructions.
 
 
 [ALPM Documentation](https://man.archlinux.org/man/libalpm.3)
