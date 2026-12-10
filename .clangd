@@ -1,15 +1,2 @@
 CompileFlags:
-	CompilationDatabase: build-debug
-
-	Add:
-	- -std=c++26
-	- -Iinclude
-	- -I/usr/include/qt6
-	- -I/usr/include/qt6/QtCore
-	- -I/usr/include/qt6/QtWidgets
-
-Diagnostics:
-	Suppress: unused_includes
-
-Hover:
-	ShowAKA: Yes
+	CompilationDatabase: /home/silvia-stutzman/Projects/Fenmu/build-debug
