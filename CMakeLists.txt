@@ -7,6 +7,8 @@ if(NOT CMAKE_BUILD_TYPE)
 								Release Debug RelWithDebInfo MinSizeRel)
 endif()
 
+get_property(IS_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+
 set(CMAKE_CXX_FLAGS_RELEASE "-O2")
 set(CMAKE_CXX_FLAGS_DEBUG "-g -O0")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -18,11 +20,39 @@ endif()
 
 include(GNUInstallDirs)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.7 REQUIRED COMPONENTS Core Widgets)
 find_package(PolkitQt6-1 REQUIRED COMPONENTS Core)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(LIBALPM REQUIRED IMPORTED_TARGET libalpm)
+
+find_package(Git QUIET)
+
+if(GIT_FOUND)
+	execute_process(
+		COMMAND ${GIT_EXECUTABLE} rev-parse --short=8 HEAD
+		WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+		OUTPUT_VARIABLE GIT_COMMIT
+		OUTPUT_STRIP_TRAILING_WHITESPACE
+		ERROR_QUIET
+	)
+	execute_process(
+		COMMAND ${GIT_EXECUTABLE} branch --show-current
+		WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+		OUTPUT_VARIABLE GIT_BRANCH
+		OUTPUT_STRIP_TRAILING_WHITESPACE
+		ERROR_QUIET
+	)
+endif()
+
+if("${GIT_COMMIT}" STREQUAL "")
+	set(GIT_COMMIT "unknown")
+endif()
+if("${GIT_BRANCH}" STREQUAL "")
+	set(GIT_BRANCH "detached")
+endif()
+
+message(STATUS "Fenmu version embedding: commit=${GIT_COMMIT} branch=${GIT_BRANCH}")
 
 qt_standard_project_setup()
 
@@ -64,4 +94,9 @@ install(FILES include/dev.vyrvel.fenmu.policy
 
 
 target_compile_definitions(fenmu
-				PRIVATE $<$<CONFIG:Debug>:FENMU_DEBUG>)
+				PRIVATE
+				$<$<CONFIG:Debug>:FENMU_DEBUG>
+				GIT_COMMIT="${GIT_COMMIT}"
+				GIT_BRANCH="${GIT_BRANCH}"
+				BUILD_TYPE="$<CONFIG>"
+)
