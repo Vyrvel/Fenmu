@@ -7,7 +7,7 @@ endif()
 
 include(GNUInstallDirs)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 find_package(PolkitQt6-1 REQUIRED COMPONENTS Core)
 find_package(PkgConfig REQUIRED)
 
@@ -22,7 +22,6 @@ qt_add_executable(Fenmu
     mainwindow.ui
     packagemanager.hpp
     packagemanager.cpp
-    errorPopup.ui
 )
 
 set_target_properties(Fenmu PROPERTIES OUTPUT_NAME "fenmu")

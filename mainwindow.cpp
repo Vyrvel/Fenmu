@@ -1,6 +1,8 @@
 #include "mainwindow.hpp"
 #include "ui_mainwindow.h"
+
 #include "packagemanager.hpp"
+
 #include <iostream>
 
 MainWindow::MainWindow(QWidget *parent)
