@@ -1,5 +1,5 @@
 # Fenmu
-## Version 0.1.0
+## Version 0.2.0 Sync Fix
 > A user friendly Arch Linux package manager.
 
 ## Building, Installation, and Uninstallation 
