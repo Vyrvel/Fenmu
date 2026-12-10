@@ -7,8 +7,8 @@ class PackageManager {
 		static int UpdateSyncedDatabases();
 		static int FetchAllPackageMetadata();
 		static int FetchPackageMetadata();
-	private:
 
+	private:
 };
 
 #endif
