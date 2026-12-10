@@ -59,7 +59,7 @@ install(TARGETS Fenmu
 	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
-install(FILES include/dev.vyrvel.polkit.fenmu.policy
+install(FILES include/dev.vyrvel.fenmu.policy
 	DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions/
 )
 
