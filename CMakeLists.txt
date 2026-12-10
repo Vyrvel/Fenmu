@@ -26,7 +26,7 @@ pkg_check_modules(LIBALPM REQUIRED IMPORTED_TARGET libalpm)
 
 qt_standard_project_setup()
 
-qt_add_executable(Fenmu
+qt_add_executable(fenmu
 	src/main.cpp
 	src/mainwindow.cpp
 	include/mainwindow.hpp
@@ -35,12 +35,11 @@ qt_add_executable(Fenmu
 	src/packagemanager.cpp
 )
 
-set_target_properties(Fenmu PROPERTIES
+set_target_properties(fenmu PROPERTIES
 				AUTOUIC_SEARCH_PATHS ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-set_target_properties(Fenmu PROPERTIES OUTPUT_NAME "fenmu")
 
-target_link_libraries(Fenmu
+target_link_libraries(fenmu
 	PRIVATE
 		PolkitQt6-1::Core
 		Qt6::Core
@@ -48,12 +47,12 @@ target_link_libraries(Fenmu
 		PkgConfig::LIBALPM
 )
 
-target_include_directories(Fenmu
+target_include_directories(fenmu
 	PRIVATE
 		${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-install(TARGETS Fenmu
+install(TARGETS fenmu
 	BUNDLE  DESTINATION .
 	RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -64,5 +63,5 @@ install(FILES include/dev.vyrvel.fenmu.policy
 )
 
 
-target_compile_definitions(Fenmu
+target_compile_definitions(fenmu
 				PRIVATE $<$<CONFIG:Debug>:FENMU_DEBUG>)
