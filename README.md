@@ -2,12 +2,16 @@
 ## Version 0.1.0
 > A user friendly Arch Linux package manager.
 
-## Build
+## Building, Installation, and Uninstallation 
 To build Fenmu and install it correctly you must run these commands.
 ```bash
 cmake -B build
-cmake --build
+cmake --build build
 sudo cmake --install build # "pkexec cmake --install %w" can also be used in place of sudo
+```
+To uninstall Fenmu and remove the policy file run this command.
+```bash
+sudo rm /usr/bin/fenmu /usr/share/polkit-1/actions/dev.vyrvel.fenmu.policy
 ```
 
 ## A.I. Use Disclosure
