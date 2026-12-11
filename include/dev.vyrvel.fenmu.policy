@@ -3,15 +3,15 @@
 <policyconfig>
 	<vendor>Silvia Stutzman</vendor>
 	<vendor_url>https://mastercoder.dev</vendor_url>
+	<icon_name>software-update-available</icon_name>
 	<action id="dev.vyrvel.fenmu">
 		<description>Run Fenmu as root</description>
 		<message>Authentication is required to run the Fenmu Updater as root</message>
-		<annotate key="org.freedesktop.policykit.exec.path">/usr/bin/fenmu</annotate>
-		<annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
 		<defaults>
 			<allow_any>auth_admin</allow_any>
 			<allow_inactive>auth_admin</allow_inactive>
 			<allow_active>auth_admin</allow_active>
 		</defaults>
+		<annotate key="org.freedesktop.policykit.exec.path">/usr/lib/fenmu-helper</annotate>
 	</action>
 </policyconfig>

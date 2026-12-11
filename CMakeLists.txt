@@ -21,7 +21,6 @@ endif()
 include(GNUInstallDirs)
 
 find_package(Qt6 6.7 REQUIRED COMPONENTS Core Widgets)
-find_package(PolkitQt6-1 REQUIRED COMPONENTS Core)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(LIBALPM REQUIRED IMPORTED_TARGET libalpm)
@@ -63,6 +62,7 @@ qt_add_executable(fenmu
 	include/mainwindow.ui
 	include/packagemanager.hpp
 	src/packagemanager.cpp
+	include/protocol.hpp
 )
 
 set_target_properties(fenmu PROPERTIES
@@ -71,10 +71,8 @@ set_target_properties(fenmu PROPERTIES
 
 target_link_libraries(fenmu
 	PRIVATE
-		PolkitQt6-1::Core
 		Qt6::Core
 		Qt6::Widgets
-		PkgConfig::LIBALPM
 )
 
 target_include_directories(fenmu
@@ -86,6 +84,27 @@ install(TARGETS fenmu
 	BUNDLE  DESTINATION .
 	RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+
+# Root helper binary; no Qt event loop, links libalpm and QtCore (JSON only).
+add_executable(fenmu-helper
+	src/helper/main.cpp
+	include/protocol.hpp
+)
+
+target_include_directories(fenmu-helper
+	PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(fenmu-helper
+	PRIVATE
+		Qt6::Core
+		PkgConfig::LIBALPM
+)
+
+install(TARGETS fenmu-helper
+	RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}
 )
 
 install(FILES include/dev.vyrvel.fenmu.policy
