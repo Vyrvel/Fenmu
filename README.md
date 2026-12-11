@@ -1,6 +1,9 @@
 # Fenmu
-## Version 0.1.0
+## Version 0.2.0 Sync Fix
 > A user friendly Arch Linux package manager.
+
+## Notice
+We are aware that currently running the program does not work or sync repositories, for now running the application with sudo will work as a temporary solution. Be aware that closing the application while it is syncing repositories can have unintended consequences.
 
 ## Building, Installation, and Uninstallation 
 To build Fenmu and install it correctly you must run these commands.

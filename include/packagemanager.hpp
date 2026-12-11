@@ -1,5 +1,5 @@
-#ifndef PACKAGEMANAGER_H
-#define PACKAGEMANAGER_H
+#ifndef PACKAGEMANAGER_HPP
+#define PACKAGEMANAGER_HPP
 
 class PackageManager {
 	public:
